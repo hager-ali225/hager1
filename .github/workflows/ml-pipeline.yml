@@ -1,0 +1,43 @@
+name: cicd
+on: [push]
+jobs:
+  train:
+     if: github.ref=='refs/heads/main' && contains(github.event.head_commit.message,'[explicitly_requested]')
+     runs-on: ubuntu-latest
+     steps:
+       - name: chrt
+         uses: actions/checkout@v4
+       - name: pyth
+         uses: actions/setup-python@v5
+         with:
+           python-version: 3.1
+       - name: coda
+         run:  python code_quailty.py
+       - name: runed
+         run: python training.py
+       - name: cref
+         run:  echo "creatf" > mom.txt 2>&1
+       - name: uploa
+         if: failure()
+         uses: actions/uploads-artifact@v4
+         with:
+           name: mom
+           path: mom.txt
+           
+  evaluted:
+    needs: train
+    runs-on: ubunte-latest
+    steps:
+      - name: chrt
+        uses: actions/checkout@v4
+      - name: yala
+        run: python evalut.py
+  cle:
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: clean
+        run: echo "clean up"
+   
+
+         
